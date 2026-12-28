@@ -36,5 +36,5 @@ Cada envio para a branch `main` roda as verificações e, se todas passarem, pub
 ## Limitações
 
 - O aplicativo Android é gerado, mas ainda não foi testado em um aparelho de verdade.
-- O texto dentro das imagens dos projetos está só em português.
+- O texto dentro das imagens e do vídeo está só em português. Só o projeto "Da reunião ao documento" tem vídeo por enquanto.
 - Os números vêm dos repositórios de cada projeto e são copiados à mão. Os testes conferem se os textos batem com os gráficos, não com os repositórios.

@@ -127,6 +127,17 @@ export const projetos: Projeto[] = [
         en: 'The system screen, one page of the document and the flowchart generated from a fictional meeting.',
       },
     },
+    video: {
+      arquivo: require('@/assets/videos/reuniao.mp4'),
+      descricao: {
+        pt: 'Gravação do sistema: a transcrição é enviada, os agentes trabalham e o documento gerado aparece no final. Sem som.',
+        en: 'Recording of the system: the transcript is submitted, the agents work and the generated document appears at the end. No sound.',
+      },
+      legenda: {
+        pt: 'O sistema transforma uma reunião fictícia em documento, em um notebook com o Qwen 2.5 de 7B. O processamento levou cerca de 10 minutos e aparece acelerado. O resultado é um rascunho: nesta execução, por exemplo, o fluxograma não ligou a aprovação do gestor ao lançamento no ERP.',
+        en: 'The system turns a fictional meeting into a document, on a laptop with the 7B Qwen 2.5 model. Processing took about 10 minutes and is sped up here. The result is a draft: in this run, for example, the flowchart did not connect the manager approval to the ERP entry. The screen and the document are in Portuguese.',
+      },
+    },
     problema: {
       pt: 'Antes de automatizar um processo, alguém o explica em uma reunião. Depois, um analista revê a gravação e escreve etapas, regras, exceções e riscos. É um trabalho demorado, e detalhes se perdem.',
       en: 'Before a process is automated, someone explains it in a meeting. Then an analyst goes over the recording and writes down steps, rules, exceptions and risks. It takes time, and details get lost.',
