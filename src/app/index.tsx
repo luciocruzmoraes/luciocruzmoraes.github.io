@@ -1,98 +1,81 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import type { Metadata } from 'expo-router/server';
+import { useRef, useState } from 'react';
+import { Pressable, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { Cabecalho } from '@/components/cabecalho';
+import { CartaoProjeto } from '@/components/cartao-projeto';
+import { LinkBotao } from '@/components/link-botao';
+import { Carrossel } from '@/components/carrossel';
+import { Circuito } from '@/components/circuito';
+import { Faixa, Pagina } from '@/components/pagina';
+import { Fontes, tamanhoFluido, tema } from '@/constants/theme';
+import { useIdioma } from '@/content/idioma';
+import { perfil } from '@/content/perfil';
+import { projetos } from '@/content/projetos';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export function generateMetadata(): Metadata {
+  return {
+    title: 'Lúcio Moraes | Portfólio',
+    description: 'Portfólio de Lúcio Moraes: soluções com IA, automação e dados, com resultados medidos.',
+  };
+}
+
+export default function Inicio() {
+  const { t } = useIdioma();
+  const rolagem = useRef<ScrollViewInstance>(null);
+  const [topoProjetos, setTopoProjetos] = useState(0);
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <Pagina ref={rolagem} titulo={t({ pt: 'Lúcio Moraes | Portfólio', en: 'Lúcio Moraes | Portfolio' })}>
+      <View>
+        <Cabecalho />
+        <Faixa style={estilos.abertura}>
+          <Text role="heading" aria-level={1} style={estilos.chamada}>
+            {t(perfil.chamada)}
+          </Text>
+          <Text style={estilos.resumo}>{t(perfil.resumo)}</Text>
+          <View style={estilos.acoes}>
+            <Pressable
+              role="button"
+              onPress={() => rolagem.current?.scrollTo({ y: topoProjetos, animated: true })}
+              style={[estilos.botao, { backgroundColor: tema.azul }]}>
+              <Text style={estilos.botaoTexto}>{t({ pt: 'Ver projetos', en: 'View projects' })}</Text>
+            </Pressable>
+            <LinkBotao href="/sobre" texto={t({ pt: 'Sobre mim', en: 'About me' })} tipo="contorno" />
+          </View>
+        </Faixa>
+        <Circuito />
+      </View>
+
+      <View
+        onLayout={(evento) => setTopoProjetos(evento.nativeEvent.layout.y)}
+        style={estilos.secao}>
+        <Carrossel titulo={t({ pt: 'Projetos', en: 'Projects' })}>
+          {projetos.map((projeto) => (
+            <CartaoProjeto key={projeto.slug} projeto={projeto} />
+          ))}
+        </Carrossel>
+        <Faixa>
+          <Text style={estilos.emConstrucao}>{t(perfil.emConstrucao)}</Text>
+        </Faixa>
+      </View>
+    </Pagina>
   );
 }
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+const estilos = StyleSheet.create({
+  abertura: { paddingTop: 72, paddingBottom: 48, gap: 28 },
+  chamada: {
+    fontFamily: Fontes.titulo,
+    fontSize: tamanhoFluido(42, 7, 88),
+    lineHeight: tamanhoFluido(46, 7.3, 92),
+    letterSpacing: -1.2,
+    color: tema.texto,
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+  resumo: { fontFamily: Fontes.texto, fontSize: 19, lineHeight: 29, color: tema.textoSuave, maxWidth: 520 },
+  acoes: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  botao: { minHeight: 48, borderRadius: 8, paddingHorizontal: 20, justifyContent: 'center' },
+  botaoTexto: { fontFamily: Fontes.forte, fontSize: 16, color: tema.tinta },
+  secao: { paddingVertical: 72, gap: 32 },
+  emConstrucao: { color: tema.textoSuave, fontFamily: Fontes.texto, fontSize: 16, lineHeight: 25, maxWidth: 680 },
 });

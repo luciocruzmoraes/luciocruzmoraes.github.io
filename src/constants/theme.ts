@@ -1,65 +1,33 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
- */
-
-import '@/global.css';
-
 import { Platform } from 'react-native';
 
-export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
-} as const;
+/** Paleta única, no tom da capa do LinkedIn: preto, azul claro e verde. */
+export const tema = {
+  fundo: '#0e1116',
+  superficie: '#161b22',
+  texto: '#eef2f6',
+  textoSuave: '#a6b1bf',
+  linha: '#2c3541',
+  neutro: '#566273',
+  azul: '#78aefc',
+  verde: '#17392f',
+  verdePastel: '#a9d6bd',
+  alerta: '#ffab91',
+  /** Texto escuro, usado sobre o azul e o verde pastel. */
+  tinta: '#0e1116',
+};
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export const Fontes = {
+  titulo: 'BricolageGrotesque_700Bold',
+  texto: 'InstrumentSans_400Regular',
+  medio: 'InstrumentSans_500Medium',
+  forte: 'InstrumentSans_600SemiBold',
+};
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
+/** Tamanho que acompanha a largura da tela no site e é fixo no aplicativo. */
+export function tamanhoFluido(minimo: number, vw: number, maximo: number): number {
+  return Platform.OS === 'web'
+    ? (`clamp(${minimo}px, ${vw}vw, ${maximo}px)` as unknown as number)
+    : minimo;
+}
 
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
-} as const;
-
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const LarguraMaxima = 1120;
