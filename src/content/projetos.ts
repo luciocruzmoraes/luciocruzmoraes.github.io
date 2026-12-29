@@ -58,8 +58,8 @@ export const projetos: Projeto[] = [
       en: 'Prerequisite data helped the tree-based models and barely changed the linear regression.',
     },
     limites: {
-      pt: 'Na simulação de vagas, o plano do modelo deixou 13,3% menos vagas faltantes, mas mais disciplinas passaram da capacidade: 19,1%, contra 14,6% no plano real. O estudo usa dados históricos e nada foi aplicado na universidade.',
-      en: "In the seat simulation, the model's plan left 13.3% fewer missing seats, but more courses went over capacity: 19.1%, versus 14.6% in the actual plan. The study uses historical data and nothing was applied at the university.",
+      pt: 'Na simulação de vagas, o plano do modelo deixou 10,7% menos vagas faltantes, mas mais disciplinas passaram da capacidade: 18,8%, contra 14,0% no plano real. O estudo usa dados históricos e nada foi aplicado na universidade.',
+      en: "In the seat simulation, the model's plan left 10.7% fewer missing seats, but more courses went over capacity: 18.8%, versus 14.0% in the actual plan. The study uses historical data and nothing was applied at the university.",
     },
     tecnologias: ['Python', 'scikit-learn', 'pandas', 'SciPy', 'Matplotlib'],
     repositorio: 'https://github.com/luciocruzmoraes/previsao-demanda-prerequisitos',
