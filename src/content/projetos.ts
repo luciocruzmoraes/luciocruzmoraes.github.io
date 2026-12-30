@@ -19,6 +19,8 @@ export type Projeto = {
   limites: Bilingue;
   tecnologias: string[];
   repositorio: string;
+  /** Endereço da tela do projeto, quando ela abre no navegador. */
+  tela?: string;
 };
 
 // A origem de cada número está em ../posts/*.md, na tabela "Conferência dos números".
@@ -63,6 +65,7 @@ export const projetos: Projeto[] = [
     },
     tecnologias: ['Python', 'scikit-learn', 'pandas', 'SciPy', 'Matplotlib'],
     repositorio: 'https://github.com/luciocruzmoraes/previsao-demanda-prerequisitos',
+    tela: 'https://luciocruzmoraes.github.io/previsao-demanda-prerequisitos/',
   },
   {
     slug: 'horarios-de-turmas',
@@ -104,6 +107,7 @@ export const projetos: Projeto[] = [
     },
     tecnologias: ['Python', 'DEAP', 'scikit-learn', 'statsmodels', 'pandas'],
     repositorio: 'https://github.com/luciocruzmoraes/pg-pssr',
+    tela: 'https://luciocruzmoraes.github.io/pg-pssr/',
   },
   {
     slug: 'kt-para-drp',

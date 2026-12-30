@@ -85,9 +85,16 @@ export default function TelaDoProjeto() {
           <Text style={[estilos.tecnologias, { color: tema.textoSuave }]}>
             {`${t({ pt: 'Feito com', en: 'Built with' })} ${projeto.tecnologias.join(', ')}.`}
           </Text>
+          {projeto.tela && (
+            <LinkBotao
+              href={projeto.tela as `https://${string}`}
+              texto={t({ pt: 'Abrir a tela do projeto', en: 'Open the app (in Portuguese)' })}
+            />
+          )}
           <LinkBotao
             href={projeto.repositorio as `https://${string}`}
             texto={t({ pt: 'Ver código no GitHub', en: 'View code on GitHub' })}
+            tipo={projeto.tela ? 'contorno' : 'cheio'}
           />
         </View>
       </Faixa>

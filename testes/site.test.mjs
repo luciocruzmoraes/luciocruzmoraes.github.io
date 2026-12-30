@@ -75,6 +75,14 @@ test('a página inicial leva a todas as telas e aos perfis', () => {
   for (const destino of destinos) assert.ok(html.includes(`href="${destino}"`), `falta o link ${destino}`);
 });
 
+test('projeto com tela tem o botão para abrir', () => {
+  const comTela = projetos.filter((p) => p.tela);
+  assert.equal(comTela.length, 2);
+  for (const { slug, tela } of comTela) {
+    assert.ok(ler(`dist/projetos/${slug}.html`).includes(`href="${tela}"`), slug);
+  }
+});
+
 test('cada projeto leva ao seu repositório', () => {
   for (const { slug, repositorio } of projetos) {
     assert.ok(ler(`dist/projetos/${slug}.html`).includes(`href="${repositorio}"`), slug);
