@@ -1,6 +1,6 @@
 import type { ImageSource } from 'expo-image';
 
-import type { Bilingue } from './idioma';
+import type { Bilingue, Idioma } from './idioma';
 
 export type Slug = 'previsao-de-demanda' | 'horarios-de-turmas' | 'kt-para-drp';
 
@@ -11,8 +11,8 @@ export type Projeto = {
   /** Resultado principal, mostrado na miniatura e no topo da tela. */
   resultado: Bilingue;
   imagem: { arquivo: ImageSource | number; descricao: Bilingue; legenda: Bilingue };
-  /** Gravação do projeto funcionando. Sem ela, a tela mostra a imagem. */
-  video?: { arquivo: number; descricao: Bilingue; legenda: Bilingue };
+  /** Gravação do projeto funcionando, uma por idioma (a legenda muda com o site). Sem ela, a tela mostra a imagem. */
+  video?: { arquivo: Record<Idioma, number>; descricao: Bilingue; legenda: Bilingue };
   problema: Bilingue;
   solucao: Bilingue;
   aprendizado: Bilingue;
@@ -48,7 +48,10 @@ export const projetos: Projeto[] = [
       },
     },
     video: {
-      arquivo: require('@/assets/videos/previsao.mp4'),
+      arquivo: {
+        pt: require('@/assets/videos/previsao-pt.mp4'),
+        en: require('@/assets/videos/previsao-en.mp4'),
+      },
       descricao: {
         pt: 'Gravação da tela do projeto, passando pelas seções Visão geral, Por disciplina, Efeito do pré-requisito e Vagas, com os números em destaque e legendas. Sem som.',
         en: 'Recording of the project screen, going through the Overview, By course, Prerequisite effect and Seats sections, with the key numbers highlighted and captions. No sound.',
@@ -101,7 +104,10 @@ export const projetos: Projeto[] = [
       },
     },
     video: {
-      arquivo: require('@/assets/videos/horarios.mp4'),
+      arquivo: {
+        pt: require('@/assets/videos/horarios-pt.mp4'),
+        en: require('@/assets/videos/horarios-en.mp4'),
+      },
       descricao: {
         pt: 'Gravação da tela do projeto, passando pelas seções Resultado, Horário, Previsão e Métodos, com os números em destaque e legendas. Sem som.',
         en: 'Recording of the project screen, going through the Result, Timetable, Forecast and Methods sections, with the key numbers highlighted and captions. No sound.',
@@ -154,7 +160,11 @@ export const projetos: Projeto[] = [
       },
     },
     video: {
-      arquivo: require('@/assets/videos/reuniao.mp4'),
+      // A tela e as legendas deste são em português; o mesmo arquivo serve aos dois idiomas.
+      arquivo: {
+        pt: require('@/assets/videos/reuniao.mp4'),
+        en: require('@/assets/videos/reuniao.mp4'),
+      },
       descricao: {
         pt: 'Gravação do sistema: a transcrição é enviada, os agentes trabalham e o documento gerado aparece no final. Sem som.',
         en: 'Recording of the system: the transcript is submitted, the agents work and the generated document appears at the end. No sound.',

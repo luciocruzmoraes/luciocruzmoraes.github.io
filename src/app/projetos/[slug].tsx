@@ -24,7 +24,7 @@ export function generateMetadata(_: unknown, params: Record<string, string | str
 
 export default function TelaDoProjeto() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
-  const { t } = useIdioma();
+  const { t, idioma } = useIdioma();
   const projeto = projetos.find((p) => p.slug === slug);
 
   if (!projeto) return <Redirect href="/" />;
@@ -51,7 +51,8 @@ export default function TelaDoProjeto() {
       {projeto.video && (
         <Faixa style={estilos.figura}>
           <Video
-            arquivo={projeto.video.arquivo}
+            key={idioma}
+            arquivo={projeto.video.arquivo[idioma]}
             descricao={t(projeto.video.descricao)}
             style={estilos.imagem}
           />

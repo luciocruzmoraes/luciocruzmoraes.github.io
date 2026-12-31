@@ -39,7 +39,10 @@ test('todo texto existe em português e em inglês', () => {
 });
 
 test('imagens e vídeos existem', () => {
-  const arquivos = [foto, ...projetos.flatMap((p) => [p.imagem.arquivo, p.video?.arquivo])];
+  const arquivos = [
+    foto,
+    ...projetos.flatMap((p) => [p.imagem.arquivo, ...(p.video ? Object.values(p.video.arquivo) : [])]),
+  ];
   for (const arquivo of arquivos.filter(Boolean)) {
     assert.ok(existsSync(new URL(arquivo, raiz)), `falta ${arquivo}`);
   }
